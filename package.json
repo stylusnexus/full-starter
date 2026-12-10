@@ -11,7 +11,7 @@
     "verify": "bash scripts/verify.sh"
   },
   "devDependencies": {
-    "@playwright/test": "^1.50.0",
+    "@playwright/test": "^1.66.0",
     "dotenv": "^16.4.0"
   },
   "keywords": [
