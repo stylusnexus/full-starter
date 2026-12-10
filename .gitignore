@@ -1,4 +1,6 @@
 .DS_Store
+# Agent handoff notes stay local
+.handoff/
 *.swp
 *.swo
 *~

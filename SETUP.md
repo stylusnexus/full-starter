@@ -101,9 +101,9 @@ In your report to the user, list every field you left `null` as "not checked yet
 
 ## Phase 2: Generate AGENTS.md
 
-Fill in `AGENTS.md` in the project root — the project brain every tool reads from. If one exists (the starter ships one), edit it in place: keep its Critical Rules and Preferred Tools sections and replace the placeholders. Use the template below only when none exists. The starter's file has an "About This Template" section at the top; delete that section, since it describes the starter, not the user's project. (If
-`CLAUDE.md` doesn't already exist as a one-line pointer to it, add one: `Read
-[AGENTS.md](./AGENTS.md).` Don't duplicate content into both files.) Adapt the template
+Fill in `AGENTS.md` in the project root — the project brain every tool reads from. If one exists (the starter ships one), edit it in place: keep its Critical Rules, How We Work, Handoff Notes and Preferred Tools sections and replace the placeholders. Use the template below only when none exists. The starter's file has an "About This Template" section at the top; delete that section, since it describes the starter, not the user's project. (If
+`CLAUDE.md` doesn't already exist as a one-line pointer to it, add one containing the
+single line `@AGENTS.md`. Don't duplicate content into both files.) Adapt the template
 below based on Phase 1 findings. Only include sections that are relevant. Don't add
 placeholder sections.
 

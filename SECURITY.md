@@ -9,6 +9,14 @@ the first list; spend your attention on the second.
 
 ---
 
+## Reporting a vulnerability
+
+Do not open a public issue. Email **security@stylusnexus.com** with the steps to reproduce.
+
+> Forked this starter? Replace that address with your own.
+
+---
+
 ## Automated — enforced by this repo (verify they're wired, then forget them)
 
 | Concern | Where it lives | How to confirm |
