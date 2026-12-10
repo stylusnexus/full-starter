@@ -51,6 +51,59 @@ Rules that ship with the starter. Keep them or replace them, but decide on purpo
 - **Stop after two failed fixes.** If verification fails twice after a reasonable fix, stop and report the exact commands, the output, and your best hypothesis. Don't loop a third time.
 - **Blast radius before state changes.** Before a delete, a force operation, a bulk edit, or any production change, print the exact scope and confirm the evidence supports that action.
 - **When live state contradicts the docs, say so.** Report the contradiction and stop that thread. Silently reconciling the two ships a wrong assumption.
+- **Say what is not proven.** End a completion report or pull request with two short lists: what's proven, with the command or file that shows it, and what's not, with why and what would prove it. "Hard to set up" is not a reason to skip a check.
+- **Back up before touching data.** No migration, `UPDATE` or `DELETE` on production without a recent backup you have confirmed exists.
+
+## How We Work
+
+- **Plan before code.** For anything beyond a small fix, write the approach first. Start the plan with a plain-English summary a non-engineer can read, and list the test cases in plain English.
+- **Branch, don't commit to `main`.** Use a feature branch and [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`). Commit at the end of each phase.
+- **Review reads the evidence.** For changes to sign-in, billing, database schema or several systems, give a fresh reviewer the original request, the diff and the test output, not the builder's summary.
+- **Delete cleanly.** No commented-out code, "removed for X" notes or unused renames. Create planning files only when asked.
+- **Check security before launch.** Run the pass in [SECURITY.md](./SECURITY.md).
+
+## Turn These On
+
+When you set up a repository, offer to do each of these. Ask before changing repository settings.
+
+- **Dependabot alerts and security updates** (free on public and private repos). In GitHub: Settings → Advanced Security. Or run:
+  `gh api -X PUT repos/OWNER/REPO/vulnerability-alerts && gh api -X PUT repos/OWNER/REPO/automated-security-fixes`
+- **Secret scanning and push protection** (free on public repos, paid on private ones). Same settings page.
+- **Local secrets check** (free): `cp .claude/hooks/pre-commit-secrets.sh .git/hooks/pre-commit`
+
+## Lock Down the Repository
+
+Check whether the repository is public or private first, then offer what applies.
+
+**Every repository**
+- Use two-factor authentication, with a passkey or security key where you can.
+- Set Actions to read-only by default: Settings → Actions → General → Workflow permissions.
+- Give each collaborator the lowest role that does their job.
+- Pin third-party Actions to a full commit SHA, not a tag. `.github/dependabot.yml` proposes updates.
+- Use short-lived sign-in (OIDC) for publishing and deploys where the service supports it, not stored keys.
+- If a secret leaks, revoke it first. Deleting the commit is not enough.
+
+**Public** (anyone can read the code and its whole history)
+- Before making it public, scan the **whole history** for secrets and get the owner's yes. Making it public cannot be fully undone.
+- Protect `main` (free): require pull requests, block force pushes and deletion. Require only checks that run on every pull request, such as the title check. With more than one person, require an approval.
+- Turn on private vulnerability reporting and add a `SECURITY.md` that says where to report (free).
+- Require approval before workflows run for pull requests from outside contributors.
+- Keep personal details, client names and internal paths out of the code and docs.
+
+**Private**
+- Protecting `main` needs a paid plan (Pro or Team). Without it, rely on the branch-and-pull-request rule above.
+- Private is not a safe place for secrets: keep them in `.env` or your host's secret store.
+- Actions minutes are limited, so leave the long workflows manual.
+
+## Handoff Notes
+
+Long sessions get summarized and new ones start blank. Keep a short note in `.handoff/notes.md` (git-ignored, so it stays on your machine).
+
+- Read it before you start. Check any entry more than a week old before relying on it.
+- Update it after each task, pass or fail, and before you end.
+- Sections: Goal, Decisions (with why), Failed attempts (with why), Done, Next step (one action).
+- Start each entry with its date (`YYYY-MM-DD`). Remove old Done entries to keep it short.
+- No secrets or customer data.
 
 ## Preferred Tools
 

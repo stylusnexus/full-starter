@@ -43,17 +43,24 @@ jobs:
 
       - run: npx playwright install chromium
 
-      # Uncomment and adjust for your app:
+      # To test a production build, uncomment these and set the BASE_URL
+      # repository variable to http://localhost:3000. Otherwise Playwright
+      # starts "npm run dev" itself.
       # - name: Build and start app
       #   run: npm run build && npm start &
       # - name: Wait for app
       #   run: npx wait-on http://localhost:3000 --timeout 30000
 
       - name: Run smoke tests
-        run: npx playwright test --grep @smoke
+        run: |
+          if [ -z "$BASE_URL" ] && ! node -e 'process.exit(require("./package.json").scripts?.dev ? 0 : 1)'; then
+            echo "::notice::Smoke tests skipped: no app to test. Add a \"dev\" script to package.json or set the BASE_URL variable."
+            exit 0
+          fi
+          npx playwright test --grep @smoke
         env:
           E2E_BYPASS_AUTH: '1'
-          BASE_URL: http://localhost:3000
+          BASE_URL: ${{ vars.BASE_URL }}
 
       - uses: actions/upload-artifact@v4
         if: failure()

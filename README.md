@@ -85,8 +85,8 @@ Each setup doc walks your AI assistant through scanning your codebase and custom
 - **Visual verification** — screenshot baseline comparison
 - **Verify loop** — build + test + lint pre-completion script
 - **Experiment-as-test** — quality regression detection with baselines
-- **3 CI workflows** — smoke (PR), regression (nightly), visual (UI changes)
-- **3 opt-in workflows** — lockfile integrity, commit lint, release-please (see `CI-STRATEGY.md`)
+- **4 CI workflows** — verify, smoke, regression, visual (all manual until you turn them on)
+- **3 more workflows** — lockfile integrity and PR title lint run on pull requests; release-please is manual (see `CI-STRATEGY.md`)
 - **2 agents** — test-reviewer (coverage gap analysis), qa-explorer (exploratory browser testing)
 
 ### Multi-Tool Setup Docs
@@ -174,7 +174,8 @@ full-starter/
 │   ├── verify.sh                      # Pre-completion verification
 │   └── experiment-baseline.ts         # Quality regression detection
 │
-└── .github/workflows/                 # CI (all manual-trigger by default)
+└── .github/workflows/                 # CI (manual, except lockfile and PR title checks)
+    ├── verify.yml
     ├── test-smoke.yml
     ├── test-regression.yml
     ├── test-visual.yml

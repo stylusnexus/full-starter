@@ -4,11 +4,8 @@
 # there's no local equivalent to run before pushing. CONTRIBUTING.md already
 # documents the Conventional Commits requirement; this is what enforces it.
 #
-# Default: manual trigger only (workflow_dispatch), consistent with every
-# other workflow here. Uncomment 'pull_request' below if you'd rather it run
-# automatically — it's the cheapest workflow in this repo (a lint over a
-# single string, no checkout/install/build), so the minutes cost of making it
-# automatic is close to zero if you do turn it on.
+# Runs automatically on pull requests: a lint over a single string, no
+# checkout or install.
 #
 # Cost note: ~10-20 seconds per run.
 
@@ -16,8 +13,8 @@ name: Commit Lint
 
 on:
   workflow_dispatch:
-  # pull_request:
-  #   types: [opened, edited, synchronize, reopened]
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
   contents: read
@@ -25,6 +22,8 @@ permissions:
 
 jobs:
   title:
+    # Dependabot writes its own titles, which would fail this check.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

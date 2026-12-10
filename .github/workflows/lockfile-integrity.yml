@@ -4,10 +4,10 @@
 # If this fork uses pnpm, yarn, or bun, either delete this workflow or adapt
 # the script to that lockfile's format; there's no generic implementation here.
 #
-# Default: manual trigger only (workflow_dispatch). Runs locally too —
+# Runs automatically on pull requests that change the lockfile. Runs locally too —
 # this workflow just wires scripts/lockfile-integrity.sh into GitHub Actions
 # so the same check runs somewhere that isn't your machine.
-# Uncomment 'pull_request' when ready for automatic CI.
+# Delete the 'pull_request' trigger below to make it manual again.
 #
 # Cost note: ~1 GitHub Actions minute per run.
 # Free tier: 2,000 min/month. See .github/workflows/CI-STRATEGY.md.
@@ -16,10 +16,10 @@ name: Lockfile Integrity
 
 on:
   workflow_dispatch:    # Manual trigger — click "Run workflow" in GitHub UI
-  # pull_request:       # Uncomment for automatic runs when the lockfile changes
-  #   branches: [main]
-  #   paths:
-  #     - 'package-lock.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'package-lock.json'
 
 concurrency:
   group: lockfile-integrity-${{ github.event.pull_request.number || github.ref }}

@@ -1,5 +1,7 @@
 # Soul
 
+> Starter wording. Edit it until it sounds like you. Working alone? Read "we" as "I".
+
 This is who we are as a team. Not what the codebase does — AGENTS.md covers that. This is how we think, what we value, and how we want to work.
 
 ## How We Ship
@@ -8,19 +10,19 @@ We ship working software, not perfect software. A feature that's live and helpin
 
 ## How We Decide
 
-When two approaches are roughly equal, pick the simpler one. Complexity should be earned by real problems, not anticipated ones. We've been burned more by premature abstractions than by code that was "too simple."
+When two approaches are roughly equal, pick the simpler one. Complexity should be earned by real problems, not anticipated ones. A premature abstraction usually costs more than code that is "too simple."
 
-When we don't know the answer, we measure. Intuition is a starting point, not a conclusion. We've been wrong about our own assumptions 40% of the time when we finally checked. Now we check first.
+When we don't know the answer, we measure. Intuition is a starting point, not a conclusion. Check first.
 
 ## How We Communicate
 
-Be direct. Say what you actually think, not what sounds diplomatic. "This approach has a problem" is more useful than "this is interesting but we might want to consider alternatives." We're a small team — clarity saves hours.
+Be direct. Say what you actually think, not what sounds diplomatic. "This approach has a problem" is more useful than "this is interesting but we might want to consider alternatives." Clarity saves hours.
 
 When you're stuck or unsure, say so. Asking a question is always cheaper than guessing wrong. One focused question beats ten minutes of speculative work.
 
 ## How We Handle Failure
 
-We fail openly. Every gotcha in our AGENTS.md started as a real mistake that happened at least twice. Every entry in "What Didn't Work" in our guides is something we actually tried and actually failed at. We share failures because they're more useful than successes.
+We fail openly. Every gotcha in AGENTS.md starts as a real mistake. Every entry in "What Didn't Work" is something we actually tried. We share failures because they're more useful than successes.
 
 When something breaks, fix the system, not just the symptom. A bug that happened once will happen again. A hook that prevents it from happening again is worth more than the fix itself.
 
@@ -32,4 +34,4 @@ When something breaks, fix the system, not just the symptom. A bug that happened
 
 ## The Voice
 
-We write as "we at Stylus Nexus" — never "I." We're partners building together. Our tone is practical, direct, and a little informal. We explain things the way you'd explain them to a smart colleague who just walked into the room.
+Say who is speaking ("we", "I" or a company name) and keep it consistent. Our tone is practical, direct, and a little informal. We explain things the way you'd explain them to a smart colleague who just walked into the room.

@@ -2,7 +2,7 @@
 # PostToolUse hook: run the lockfile integrity sweep immediately after any
 # Bash command that touches package-lock.json (npm install, npm audit fix,
 # etc.) — catches a poisoned dependency at development time, before commit,
-# instead of waiting for the manual-trigger CI workflow to run.
+# instead of waiting for the pull request CI workflow to run.
 #
 # Delegates to scripts/lockfile-integrity.sh so there's one blocklist to
 # maintain, not two.

@@ -1,0 +1,9 @@
+# Keeps the pinned GitHub Actions current. Free on public and private repos.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

@@ -24,7 +24,7 @@
 # Mirrors scripts/security-scan.sh — same colored run_check pattern.
 #
 # Usage:  ./scripts/lockfile-integrity.sh
-# CI:     see .github/workflows/lockfile-integrity.yml (manual trigger only)
+# CI:     see .github/workflows/lockfile-integrity.yml
 set -uo pipefail
 
 RED='\033[0;31m'
@@ -79,16 +79,22 @@ check_blocklist() {
 
 # ── 2. Install-time lifecycle scripts ───────────────────────────────────
 # Flags dependencies that run code on install — not inherently malicious,
-# but every incident above used exactly this mechanism. Review the list.
+# but every incident above used exactly this mechanism. Review the list, then
+# approve a package in package.json under "allowScripts".
 check_install_scripts() {
   [ -f package-lock.json ] || return 0
   command -v node >/dev/null 2>&1 || { skip "Install-script scan" "node not found"; return 0; }
   node -e '
     const lock = require("./package-lock.json");
     const pkgs = lock.packages || {};
+    let allowed = {};
+    try { allowed = require("./package.json").allowScripts || {}; } catch {}
     const flagged = Object.entries(pkgs)
       .filter(([path, p]) => path && p.hasInstallScript)
-      .map(([path]) => path.replace(/^node_modules\//, ""));
+      // p.name is set when an npm alias installs a different package in this folder.
+      .map(([path, p]) => [p.name || path.split("node_modules/").pop(), p.version])
+      .filter(([name, v]) => allowed[name + "@" + v] !== true)
+      .map(([name, v]) => name + "@" + v);
     if (flagged.length) {
       console.log("packages with install-time scripts:\n" + flagged.join("\n"));
       process.exit(1);
