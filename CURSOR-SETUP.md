@@ -80,7 +80,7 @@ npx skills add stylusnexus/agent-plugins -a cursor              # choose interac
 npx skills add stylusnexus/agent-plugins -a cursor --skill '*'  # install all of them
 ```
 
-That covers TDD, verify, deploy, review-and-ship, and the rest. For anything not
+That covers verify, deploy, review-and-ship, and the rest. For anything not
 installed yet: "Run `./scripts/verify.sh`" before claiming work is done still applies
 regardless of skill tooling.
 

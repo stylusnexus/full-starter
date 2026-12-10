@@ -7,7 +7,7 @@ this repo — for skills and agent packs, see [Skills we like](README.md#skills)
 
 Full Starter bundles the parts that are genuinely per-project: `AGENTS.md`, guidances,
 agent definitions, hooks, and the Playwright testing infrastructure. Reusable skills
-(TDD, verify, deploy, review workflows, and the rest) live in
+(verify, deploy, review workflows, and the rest) live in
 [stylusnexus/agent-plugins](https://github.com/stylusnexus/agent-plugins) instead, so
 they stay current without every fork going stale. If your change is a new skill or an
 improvement to an existing one, open it there. If it's about the starter's own

@@ -117,27 +117,6 @@ npx skills add stylusnexus/agent-plugins
 
 See the [agent-plugins README](https://github.com/stylusnexus/agent-plugins#install) for the full pack list.
 
-### Skills we like
-
-Not from agent-plugins, but in daily rotation on Stylus Nexus projects — install via
-`/plugin install <name>@<marketplace>`. Top pick: **superpowers**
-(`/plugin install superpowers@claude-plugins-official`) — brainstorming, TDD,
-systematic debugging, plan-then-execute. We love this one.
-
-| Skill | Marketplace | For |
-|---|---|---|
-| **superpowers** | `claude-plugins-official` | Brainstorming, TDD, systematic debugging, plan-then-execute |
-| **pr-review-toolkit** | `claude-plugins-official` | Multi-agent PR review before merge |
-| **commit-commands** | `claude-code-plugins` | Commit, push, PR automation |
-| **code-simplifier** | `claude-plugins-official` | Post-implementation cleanup pass |
-| **context7** | `claude-plugins-official` | Pulls current library docs instead of guessing from training data |
-
-**Where to find more:** in Claude Code, `/plugin` → Discover browses every marketplace
-you've added, including `claude-plugins-official` and `claude-code-plugins` above. In
-Codex, `codex plugin marketplace list` does the same. For any other agent, `npx skills
-add <owner>/<repo>` installs from any public GitHub repo of skills, not just
-agent-plugins.
-
 ## File Structure
 
 ```

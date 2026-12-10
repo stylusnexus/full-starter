@@ -38,7 +38,7 @@ The `e2e/` directory contains Playwright testing infrastructure. Adapt it:
 ### Step 3: Install Skills from agent-plugins
 
 Full Starter doesn't bundle skills as static files — this starter's workflow skills
-(TDD, verify, deploy, review-and-ship, and the rest) come from the agent-plugins
+(verify, deploy, review-and-ship, and the rest) come from the agent-plugins
 marketplace, which publishes real Codex plugin manifests:
 
 ```
