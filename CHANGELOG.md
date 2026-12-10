@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/stylusnexus/full-starter/compare/v1.1.0...v1.2.0) (2026-12-10)
+
+
+### Features
+
+* add team rules, handoffs and essential ci ([#12](https://github.com/stylusnexus/full-starter/issues/12)) ([3e695e7](https://github.com/stylusnexus/full-starter/commit/3e695e7738fe8d020a0d6b1e798ae2fa3ed56a7c)), closes [#11](https://github.com/stylusnexus/full-starter/issues/11)
+
 ## [1.1.0](https://github.com/stylusnexus/full-starter/compare/v1.0.0...v1.1.0) (2026-10-04)
 
 
