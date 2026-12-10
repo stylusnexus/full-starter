@@ -22,5 +22,8 @@
     "development",
     "workflow"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "allowScripts": {
+    "fsevents@2.3.2": true
+  }
 }
