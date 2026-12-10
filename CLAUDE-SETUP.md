@@ -65,12 +65,10 @@ Full Starter doesn't bundle skills as static files — install them live instead
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install ship-pipeline@stylus-nexus       # daily verify → review → merge loop
 /plugin install hardening@stylus-nexus           # pre-launch security gates
-/plugin install codebase-intel@stylus-nexus      # architecture scans, docs grounding
+/plugin install codebase-intel@stylus-nexus      # architecture scans, codebase health
 ```
 
-See `README.md`'s Skills section for the full pack list, plus a short list of
-non-agent-plugins skills in daily rotation (superpowers, pr-review-toolkit,
-commit-commands, code-simplifier, context7).
+See `README.md`'s Skills section for the full pack list.
 
 ## Learn More
 

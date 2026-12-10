@@ -28,7 +28,7 @@ Each E2E test run typically uses 2-10 minutes depending on test count and app bu
 
 ### Minimal (Solo Devs)
 
-Keep everything manual. Run tests locally with `npm test` (or the `test-e2e` skill from the agent-plugins marketplace, if installed — see `README.md`'s Skills section). Trigger workflows from GitHub UI when you want a CI check before merging.
+Keep everything manual. Run tests locally with `npm test`. Trigger workflows from GitHub UI when you want a CI check before merging.
 
 **Enable:** Nothing — use the defaults
 **Cost:** a few minutes/month (the two pull request checks, plus manual runs)
